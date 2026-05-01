@@ -1,0 +1,6 @@
+runtime: python310
+
+entrypoint: gunicorn helloprojet.wsgi --timeout 120
+
+env_variables:
+  DJANGO_SETTINGS_MODULE: helloprojet.settings
