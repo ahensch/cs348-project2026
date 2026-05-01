@@ -1,0 +1,15 @@
+Tool used - claude.ai
+
+What AI assissted with
+- Initial Django project structure and file layout
+- HTML templates with Bootstrap UI design
+- Migration Debugging
+- Explaining SQL injection protection with Django
+- Verification of model/view/forms
+- Extra Credit Implementation
+
+How I verified/modified the output
+- Tested each feature manually
+- Checked generated SQL injection protection with Django documentation
+- Modified database design to make sure it aligned specifically with project requirements
+- Models, views, and form creation

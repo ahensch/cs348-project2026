@@ -1,0 +1,73 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<h2>Roster Report</h2>
+
+<!-- Filter form — dropdowns built from database -->
+<form method="get" class="row g-3 mb-4 align-items-end">
+  <div class="col-auto">
+    <label class="form-label fw-semibold">Status</label>
+    <select name="status" class="form-select">
+      <option value="">All Statuses</option>
+      <option value="Pledge"  {% if status_filter == 'Pledge'  %}selected{% endif %}>Pledge</option>
+      <option value="Active"  {% if status_filter == 'Active'  %}selected{% endif %}>Active</option>
+    </select>
+  </div>
+
+  <div class="col-auto">
+    <label class="form-label fw-semibold">Pledge Semester</label>
+    <!-- Built dynamically from PledgeSemester table — NOT hard-coded -->
+    <select name="semester" class="form-select">
+      <option value="">All Semesters</option>
+      {% for sem in semesters %}
+      <option value="{{ sem.pk }}"
+        {% if semester_filter == sem.pk|stringformat:"s" %}selected{% endif %}>
+        {{ sem.name }}
+      </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary">Filter</button>
+    <a href="/report/" class="btn btn-outline-secondary ms-2">Reset</a>
+  </div>
+</form>
+
+<!-- Summary -->
+<div class="row mb-3">
+  <div class="col-auto"><span class="badge bg-secondary fs-6">Total: {{ total }}</span></div>
+  <div class="col-auto"><span class="badge bg-success fs-6">Active: {{ active_count }}</span></div>
+  <div class="col-auto"><span class="badge bg-warning text-dark fs-6">Pledges: {{ pledge_count }}</span></div>
+</div>
+
+<!-- Results table -->
+<table class="table table-bordered table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Status</th>
+      <th>Major</th>
+      <th>Pledge Semester</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for m in members %}
+    <tr>
+      <td>{{ m.first_name }} {{ m.last_name }}</td>
+      <td>{{ m.email }}</td>
+      <td>
+        <span class="badge {% if m.status == 'Active' %}bg-success{% else %}bg-warning text-dark{% endif %}">
+          {{ m.status }}
+        </span>
+      </td>
+      <td>{{ m.major }}</td>
+      <td>{{ m.pledge_semester|default:"—" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="text-center">No results match your filters.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

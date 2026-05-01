@@ -1,0 +1,25 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<div class="card border-danger" style="max-width:450px;">
+  <div class="card-header bg-danger text-white">Confirm Delete</div>
+  <div class="card-body">
+    {% if person %}
+      <p>Are you sure you want to delete
+        <strong>{{ person.first_name }} {{ person.last_name }}</strong>?
+      </p>
+    {% endif %}
+    {% if semester %}
+      <p>Are you sure you want to delete semester
+        <strong>{{ semester.name }}</strong>?
+      </p>
+      <p class="text-muted small">Any members assigned to this semester will have their semester cleared.</p>
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Yes, Delete</button>
+      <a href="javascript:history.back()" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
